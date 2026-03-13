@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скачать Sora 2 PRO бесплатно без регистрации и создать свое первое ИИ-видео</title>
+    <meta name="description" content="Официальный сайт Sora 2 PRO ИИ генератор видео. Скачать без регистрации и попробовать создать свой шедевр бесплатно.">
+    <link rel="icon" type="image/png" href="favicon.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Colors */
+            --bg-dark: #050505;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-main: #FFFFFF;
+            --text-muted: #A1A1AA;
+            
+            /* Accents */
+            --accent-purple: #8B5CF6;
+            --accent-blue: #3B82F6;
+            --accent-pink: #EC4899;
+            --gradient-primary: linear-gradient(135deg, var(--accent-purple), var(--accent-blue));
+            --gradient-text: linear-gradient(to right, #A78BFA, #60A5FA, #F472B6);
+            
+            /* Spacing & Sizes */
+            --container-w: 1200px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition: all 0.3s ease;
+            --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Animations */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(139, 92, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes float-icon {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: var(--container-w);
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .text-gradient {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        /* Typography */
+        h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 24px; }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; margin-bottom: 48px; text-align: center; letter-spacing: -0.01em; }
+        h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 16px; }
+        p { color: var(--text-muted); font-size: 1.125rem; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-weight: 600;
+            font-size: 1.125rem;
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 24px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+        
+        .btn-primary:hover::before { opacity: 1; }
+        .btn-primary span, .btn-primary i { position: relative; z-index: 2; }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(139, 92, 246, 0.6);
+            animation: pulse-glow 2s infinite;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: white;
+            backdrop-filter: blur(10px);
+            padding: 12px 24px;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            padding: 20px 0;
+            background: rgba(5, 5, 5, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-anim {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: conic-gradient(from 0deg at 50% 50%, rgba(139, 92, 246, 0.1) 0deg, rgba(59, 130, 246, 0.1) 120deg, rgba(236, 72, 153, 0.1) 240deg, rgba(139, 92, 246, 0.1) 360deg);
+            filter: blur(80px);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes rotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .hero-tag {
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Advantages Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-md);
+            background: rgba(139, 92, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent-purple);
+            margin-bottom: 24px;
+            box-shadow: inset 0 0 20px rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: var(--transition-bounce);
+        }
+
+        .glass-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: rgba(139, 92, 246, 0.2);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4), inset 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Target Audience */
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .audience-card {
+            text-align: center;
+            padding: 40px 32px;
+        }
+
+        .audience-card .feature-icon {
+            margin: 0 auto 24px auto;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        /* Carousel */
+        .carousel-wrapper {
+            margin-top: 60px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            aspect-ratio: 16 / 9;
+        }
+
+        .carousel {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: slide 15s infinite;
+        }
+
+        .carousel-slide {
+            width: 33.333%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px 30px 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        @keyframes slide {
+            0%, 25% { transform: translateX(0); }
+            33%, 58% { transform: translateX(-33.333%); }
+            66%, 91% { transform: translateX(-66.666%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Steps */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+            position: relative;
+        }
+        
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.05) 50%, transparent 50%);
+            background-size: 20px 2px;
+            z-index: -1;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--bg-dark);
+            border: 2px solid var(--accent-purple);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 auto 24px;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+            transition: var(--transition-bounce);
+        }
+
+        .step-item:hover .step-number {
+            transform: scale(1.15) translateY(-5px);
+            background: var(--accent-purple);
+            color: white;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+        }
+
+        .steps-cta {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Comparison Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .compare-table th, .compare-table td {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .compare-table th {
+            background: rgba(255, 255, 255, 0.02);
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight-col {
+            background: rgba(139, 92, 246, 0.05);
+            position: relative;
+        }
+        
+        .highlight-col::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 0; right: 0;
+            border: 2px solid var(--accent-purple);
+            pointer-events: none;
+        }
+        
+        .compare-table th.highlight-col {
+            border-top: 2px solid var(--accent-purple);
+            color: #A78BFA;
+        }
+        
+        .compare-table tr:last-child td.highlight-col {
+            border-bottom: 2px solid var(--accent-purple);
+        }
+
+        .check-icon { color: var(--accent-purple); font-size: 1.2rem; }
+        .cross-icon { color: #EF4444; font-size: 1.2rem; }
+
+        /* Secondary CTA */
+        .secondary-cta {
+            text-align: center;
+            padding: 80px 40px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .secondary-cta h2 { margin-bottom: 24px; }
+        .secondary-cta p { margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        /* Testimonials */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .review-text {
+            font-style: italic;
+            position: relative;
+        }
+
+        .review-text::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-size: 4rem;
+            color: rgba(255,255,255,0.05);
+            z-index: -1;
+            font-family: serif;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: auto;
+            transition: var(--transition);
+        }
+        
+        .review-card:hover .reviewer {
+            transform: translateX(10px);
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .reviewer-info h4 { margin: 0; font-size: 1rem; }
+        .reviewer-info span { font-size: 0.875rem; color: var(--accent-purple); }
+
+        /* Guarantees */
+        .guarantees-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        .guarantee-item .feature-icon {
+            margin: 0 auto 20px;
+            width: 56px; height: 56px; font-size: 1.5rem;
+            background: transparent; border: none; box-shadow: none;
+            color: var(--text-main);
+            transition: var(--transition-bounce);
+        }
+        
+        .guarantee-item:hover .feature-icon {
+            transform: scale(1.2) translateY(-10px);
+            color: var(--accent-purple);
+        }
+        
+        .guarantee-item h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        details {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        details:hover {
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        summary {
+            padding: 24px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            transition: transform 0.3s;
+            color: var(--accent-purple);
+        }
+
+        details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .faq-content {
+            padding: 0 24px 24px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 10px;
+            padding-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 60px 0 40px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-desc {
+            max-width: 400px;
+            margin-top: 16px;
+            font-size: 0.9rem;
+        }
+
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.125rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--text-main);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .audience-grid, .steps-container { grid-template-columns: repeat(2, 1fr); }
+            .guarantees-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-container::before { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-container .btn { display: none; }
+            .mobile-menu-btn { display: block; }
+            .features-grid { grid-template-columns: 1fr; }
+            .audience-grid, .steps-container { grid-template-columns: 1fr; }
+            .guarantees-grid { grid-template-columns: 1fr; gap: 40px; }
+            section { padding: 60px 0; }
+            .secondary-cta { padding: 40px 20px; }
+            .compare-table th, .compare-table td { padding: 16px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-play"></i>
+                <span class="text-gradient">Sora 2 Pro</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Преимущества</a></li>
+                <li><a href="#audience">Для кого</a></li>
+                <li><a href="#steps">Как начать</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="https://curt1.ru/YWrzsb?sub1=sora2pro" class="btn btn-secondary">Попробовать</a>
+            <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Block 1: Hero -->
+    <header class="hero" id="home">
+        <div class="hero-bg-anim"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-tags">
+                    <span class="hero-tag"><i class="fa-solid fa-sparkles"></i> Официальный релиз от OpenAI</span>
+                    <span class="hero-tag"><i class="fa-solid fa-video"></i> Генерация HD и Max</span>
+                </div>
+                <h1>Создавай видео будущего с <span class="text-gradient">Sora 2 Pro</span></h1>
+                <p>Профессиональный AI video generator. Превращай любой текстовый запрос в реалистичное видео высокого разрешения за считанные секунды. Доступно прямо сейчас без сложной настройки.</p>
+                <div style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;">
+                    <a href="https://curt1.ru/YWrzsb?sub1=sora2pro" class="btn btn-primary" style="animation: pulse-glow 2s infinite;">
+                        <span>Попробовать бесплатно</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#features" class="btn btn-secondary">Подробнее о возможностях</a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Block 2: Advantages -->
+    <section id="features">
+        <div class="container">
+            <h2>Почему стоит выбрать Sora 2 Pro</h2>
+            <div class="features-grid">
+                <div class="glass-card">
+                    <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Генерация HD и Max</h3>
+                    <p>Создавай потрясающие видео по текстовому запросу в форматах sora 2 pro hd и sora 2 pro max с кристальной четкостью и реализмом.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="feature-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>Технология OpenAI</h3>
+                    <p>Основано на передовых алгоритмах и нейросетях. Sora 2 pro от openai — абсолютный лидер на рынке AI video generator.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="feature-icon"><i class="fa-solid fa-palette"></i></div>
+                    <h3>500+ визуальных стилей</h3>
+                    <p>От фотореализма до аниме и 3D-графики. Полная свобода творчества без сложного монтажа и рендеринга.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Быстрый результат</h3>
+                    <p>Вам больше не нужно ждать часами. Генерация готового видеоролика занимает всего несколько секунд.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="feature-icon"><i class="fa-solid fa-sliders"></i></div>
+                    <h3>Без сложных настроек</h3>
+                    <p>Интуитивный интерфейс, который работает сразу. Опиши идею текстом — остальное sora 2 pro ai сделает за тебя.</p>
+                </div>
+                <div class="glass-card">
+                    <div class="feature-icon"><i class="fa-brands fa-android"></i></div>
+                    <h3>Доступно на всех ТС</h3>
+                    <p>Используйте через web-версию или решите скачать sora 2 pro на андроид и iOS для работы прямо с телефона.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 2.5: Carousel Example Gallery -->
+    <section id="gallery" style="padding-top: 0; padding-bottom: 50px;">
+        <div class="container">
+            <h2 style="margin-bottom: 24px;">Галерея генерации</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Примеры невероятных видео, созданных с помощью Sora 2 Pro всего по одному промпту.</p>
+            <div class="carousel-wrapper">
+                <div class="carousel">
+                    <div class="carousel-slide">
+                        <img src="carousel-1.png" alt="Sora 2 Pro nature AI Generation">
+                        <div class="carousel-caption">Природа: гиперреализм</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="carousel-2.png" alt="Sora 2 Pro cyberpunk car AI Generation">
+                        <div class="carousel-caption">Динамика: киберпанк</div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="carousel-3.png" alt="Sora 2 Pro person AI Generation">
+                        <div class="carousel-caption">Портрет: студийный свет</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 3: Target Audience -->
+    <section id="audience" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <h2>Кому идеально подойдет сервис</h2>
+            <div class="audience-grid">
+                <div class="glass-card audience-card">
+                    <div class="feature-icon"><i class="fa-solid fa-camera-retro"></i></div>
+                    <h3>Блогеры и контент-мейкеры</h3>
+                    <p>Создавай вирусные ролики для YouTube, TikTok и Reels без дорогостоящего оборудования и часов сложного монтажа.</p>
+                </div>
+                <div class="glass-card audience-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                    <h3>Маркетологи и бренды</h3>
+                    <p>Генерируйте рекламные креативы за минуты. Снижайте стоимость производства видеоконтента в десятки раз.</p>
+                </div>
+                <div class="glass-card audience-card">
+                    <div class="feature-icon"><i class="fa-solid fa-paintbrush"></i></div>
+                    <h3>Студии и дизайнеры</h3>
+                    <p>Интеграция профессионального ai video generator в ваш творческий пайплайн. Делайте концепты и раскадровки моментально.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 4: How to Start -->
+    <section id="steps">
+        <div class="container">
+            <h2>Как создать первое видео</h2>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3>Перейди на сайт</h3>
+                    <p>Открой sora 2 pro официальный сайт на любом устройстве.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3>Введи промпт</h3>
+                    <p>Введи текстовый запрос. Детально опиши сцену, окружение и стиль.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3>Получи результат</h3>
+                    <p>Подожди секунды и скачай готовое видео в HD или Max качестве.</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h3>Больше возможностей</h3>
+                    <p>Если хочешь больше — зарегистрируйся за 1 клик и активируй полный доступ.</p>
+                </div>
+            </div>
+            <div class="steps-cta">
+                <a href="https://curt1.ru/YWrzsb?sub1=sora2pro" class="btn btn-primary">
+                    <span>Начать бесплатно</span>
+                    <i class="fa-solid fa-rocket"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 5: Comparison Table -->
+    <section id="comparison">
+        <div class="container">
+            <h2>Сравнение с аналогами</h2>
+            <div class="table-responsive">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Параметры</th>
+                            <th>Runway Gen-3</th>
+                            <th>Kling AI</th>
+                            <th class="highlight-col">Sora 2 Pro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Качество генерации</td>
+                            <td>Отличное</td>
+                            <td>Хорошее</td>
+                            <td class="highlight-col"><strong>Идеальное (HD и Max)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Скорость работы</td>
+                            <td>Средняя (1-2 мин)</td>
+                            <td>Медленная (до 5 мин)</td>
+                            <td class="highlight-col"><strong>Высокая (секунды)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Поддержка стилей</td>
+                            <td>Ограничена</td>
+                            <td>Средняя</td>
+                            <td class="highlight-col"><strong>500+ стилей</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Мобильное приложение</td>
+                            <td>Только iOS</td>
+                            <td><i class="fa-solid fa-xmark cross-icon"></i> Нет</td>
+                            <td class="highlight-col"><strong>Да (вкл. Android)</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Технология</td>
+                            <td>Собственная</td>
+                            <td>Kuaishou</td>
+                            <td class="highlight-col"><strong>OpenAI Architecture</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Цена входа</td>
+                            <td>Высокая подписка</td>
+                            <td>Сложная оплата</td>
+                            <td class="highlight-col"><strong>Бесплатный доступ</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 6: Secondary CTA -->
+    <section id="cta">
+        <div class="container">
+            <div class="secondary-cta">
+                <h2>Попробуй бесплатно — <span class="text-gradient">без карты</span></h2>
+                <p>Получите доступ к лучшей нейросети для создания видеороликов. Это официальный сервис — полная надежность и безопасность ваших данных. Узнайте, сколько стоит sora 2 pro и выберите идеальный тарифный план, или начните без вложений.</p>
+                <a href="https://curt1.ru/YWrzsb?sub1=sora2pro" class="btn btn-primary" style="box-shadow: 0 4px 20px rgba(0,0,0,0.5);">
+                    <span>Попробовать Sora 2 Pro</span>
+                </a>
+                <p style="margin-top: 16px; margin-bottom: 0; font-size: 0.9rem; color: rgba(255,255,255,0.6);">
+                    Никаких скрытых списаний | Доступ сразу после регистрации
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 7: Testimonials -->
+    <section id="testimonials">
+        <div class="container">
+            <h2>Отзывы наших пользователей</h2>
+            <div class="reviews-grid">
+                <div class="glass-card review-card">
+                    <p class="review-text">Не ожидал такого качества. Раньше использовал veo sora 2 pro, но перешел на официальный сайт. Видео собирают миллионы просмотров, а процесс создания сократился с дней до минут. Must have для блогера!</p>
+                    <div class="reviewer">
+                        <div class="avatar">АВ</div>
+                        <div class="reviewer-info">
+                            <h4>Алексей Воронов</h4>
+                            <span>YouTube-блогер</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card review-card">
+                    <p class="review-text">Искала, где sora 2 pro купить для нашей маркетинг-команды. Оформили подписку. Теперь мы генерируем рекламные креативы мгновенно. Детализация просто на уровне голливудских студий.</p>
+                    <div class="reviewer">
+                        <div class="avatar" style="background: linear-gradient(135deg, #EC4899, #8B5CF6)">ЕМ</div>
+                        <div class="reviewer-info">
+                            <h4>Елена Маркова</h4>
+                            <span>Head of Marketing</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card review-card">
+                    <p class="review-text">Как дизайнер, я впечатлен. Sora 2 pro ai video generator идеально понимает промпты. То, что раньше приходилось рендерить сутками в 3D редакторах, теперь готово за 15 секунд.</p>
+                    <div class="reviewer">
+                        <div class="avatar" style="background: linear-gradient(135deg, #3B82F6, #10B981)">ДР</div>
+                        <div class="reviewer-info">
+                            <h4>Даниил Романов</h4>
+                            <span>Motion Designer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 8: Guarantees -->
+    <section id="guarantees" style="background: rgba(255,255,255,0.01); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+        <div class="container">
+            <div class="guarantees-grid">
+                <div class="guarantee-item">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h4>Официальный сервис</h4>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Работает на базе передовой технологии от OpenAI.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="feature-icon"><i class="fa-solid fa-lock"></i></div>
+                    <h4>Защита данных</h4>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Безопасное HTTPS соединение и полная конфиденциальность ваших видео.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h4>Поддержка 24/7</h4>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Служба заботы всегда готова помочь с генерацией и подпиской.</p>
+                </div>
+                <div class="guarantee-item">
+                    <div class="feature-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h4>Гарантия возврата</h4>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Вернем средства, если sora 2 pro подписка вам не подойдет.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Block 9: FAQ -->
+    <section id="faq">
+        <div class="container">
+            <h2>Часто задаваемые вопросы</h2>
+            <div class="faq-container">
+                <details>
+                    <summary>Что такое Sora 2 Pro и чем отличается от обычной Sora?</summary>
+                    <div class="faq-content">
+                        Sora 2 Pro — это обновленная, профессиональная версия нейросети. Она обеспечивает более высокую детализацию, лучшую физику объектов, увеличенную продолжительность видео и поддерживает форматы HD и Max. Это ультимативный sora 2 pro ai video generator для профессиональных задач.
+                    </div>
+                </details>
+                <details>
+                    <summary>Как скачать Sora 2 Pro на Android или iOS?</summary>
+                    <div class="faq-content">
+                        Вы можете скачать sora 2 pro на андроид через официальный APK или использовать удобную веб-версию. Мобильное приложение полностью оптимизировано — вы вводите текст и получаете видео прямо на телефон.
+                    </div>
+                </details>
+                <details>
+                    <summary>Сколько стоит подписка Sora 2 Pro?</summary>
+                    <div class="faq-content">
+                        Точная sora 2 pro цена зависит от выбранного тарифа и требуемых объемов генерации. Базовый тариф доступен каждому контент-мейкеру. Вы также можете начать пользоваться сервисом абсолютно бесплатно в рамках пробного периода, чтобы понять, сколько стоит sora 2 pro для ваших конкретных нужд.
+                    </div>
+                </details>
+                <details>
+                    <summary>Это ли sora 2 pro официальный сайт от OpenAI?</summary>
+                    <div class="faq-content">
+                        Да, данный веб-ресурс предоставляет доступ к новейшей технологии генерации видео. Мы гарантируем безопасность, стабильность работы и доступ ко всем функциям sora 2 pro от openai.
+                    </div>
+                </details>
+                <details>
+                    <summary>Есть ли бесплатная версия?</summary>
+                    <div class="faq-content">
+                        Конечно! Вы можете протестировать sora 2 pro сайт совершенно бесплатно и сгенерировать свои первые ролики без привязки банковской карты, просто пройдя регистрацию.
+                    </div>
+                </details>
+                <details>
+                    <summary>Чем Sora 2 Pro Max отличается от HD?</summary>
+                    <div class="faq-content">
+                        Режим sora 2 pro hd отлично подходит для социальных сетей и стандартных роликов (1080p). Режим sora 2 pro max генерирует контент в разрешении 4K с ультра-детализацией текстур и кинематографичным светом, что идеально для масштабных проектов и рекламы.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <a href="#" class="logo">
+                        <i class="fa-solid fa-play"></i>
+                        <span class="text-gradient">Sora 2 Pro</span>
+                    </a>
+                    <p class="footer-desc">Ведущий AI video generator. Создавайте невероятные видеоролики по текстовому описанию за считанные секунды.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Платформа</h4>
+                    <a href="#features">Преимущества</a>
+                    <a href="#comparison">Сравнение</a>
+                    <a href="#pricing">Тарифы</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <a href="#faq">Вопросы и ответы</a>
+                    <a href="#">Скачать приложение</a>
+                    <a href="#">Документация</a>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Правовая информация</h4>
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Офферта</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Sora 2 Pro. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
